@@ -1,0 +1,17 @@
+{
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "dart.flutterSdkPath": ".fvm/versions/3.27.2",
+  "githubIssues.issueBranchTitle": "issue-${issueNumber}",
+  "cSpell.words": [
+    "successugt",
+    "wayalogo"
+  ],
+  "githubIssues.workingIssueFormatScm": "",
+  "cmake.ignoreCMakeListsMissing": true,
+  "files.associations": {
+    "*.php": "php",
+    "*.h": "c",
+    "*.ttml": "xml",
+    "*.ttss": "css"
+  }
+}

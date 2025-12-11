@@ -1,0 +1,37 @@
+{
+	// Use IntelliSense to learn about possible attributes.
+	// Hover to view descriptions of existing attributes.
+	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "WayaGram",
+			"request": "launch",
+			"type": "dart"
+		},
+		{
+			"name": "WayaGram (profile mode)",
+			"request": "launch",
+			"type": "dart",
+			"flutterMode": "profile"
+		},
+		{
+			"name": "WayaGram (release mode)",
+			"request": "launch",
+			"type": "dart",
+			"flutterMode": "release"
+		},
+		{
+			"name": "Run Flutter Gen (macOS and Linux)",
+			"request": "launch",
+			"command": "${workspaceFolder}/helpers/build.sh",
+			"type": "node-terminal"
+		},
+		{
+			"name": "Run Flutter Gen (Windows)",
+			"request": "launch",
+			"command": "${workspaceFolder}/helpers/build.bat",
+			"type": "shell"
+		}
+	]
+}

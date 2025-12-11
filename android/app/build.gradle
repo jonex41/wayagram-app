@@ -1,0 +1,124 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id 'com.google.gms.google-services'
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+
+// Defaults
+def dartDefines = [
+        BUNDLE_ID: 'ng.wayagram',
+        APP_NAME: 'Wayagram',
+]
+if (project.hasProperty('dart-defines')) {
+    project.property('dart-defines').split(',').each { entry ->
+        def decoded = new String(entry.decodeBase64(), 'UTF-8')
+        def pair = decoded.split('=')
+        dartDefines[(pair[0])] = pair[1]
+    }
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace = "com.example.wayagram"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        exclude 'project.clj'
+        pickFirst '**/libavcodec.so'
+        pickFirst '**/libavdevice.so'
+        pickFirst '**/libavfilter.so'
+        pickFirst '**/libavformat.so'
+        pickFirst '**/libavutil.so'
+        pickFirst '**/libavcodec_neon.so'
+        pickFirst '**/libavdevice_neon.so'
+        pickFirst '**/libavfilter_neon.so'
+        pickFirst '**/libavformat_neon.so'
+        pickFirst '**/libavutil_neon.so'
+        pickFirst '**/libffmpegkit_armv7a_neon.so'
+        pickFirst '**/libswresample_neon.so'
+        pickFirst '**/libswscale_neon.so'
+        pickFirst '**/libdatastore_shared_counter.so'
+        pickFirst '**/libffmpegkit.so'
+        pickFirst '**/libffmpegkit_abidetect.so'
+        pickFirst '**/libflutter.so'
+        pickFirst '**/libjingle_peerconnection_so.so'
+        pickFirst '**/libsqlcipher.so'
+        pickFirst '**/libsqlite3.so'
+        pickFirst '**/libswresample.so'
+        pickFirst '**/libswscale.so'
+    }
+
+    defaultConfig {
+        applicationId dartDefines.BUNDLE_ID
+        manifestPlaceholders += [appName: dartDefines.APP_NAME]
+
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = 24
+        targetSdk = 35
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        multiDexEnabled = true
+    }
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword keystoreProperties['storePassword']
+        }
+    }
+ 
+    buildTypes {  
+        debug {
+            signingConfig signingConfigs.release
+        }
+
+         release {
+            signingConfig signingConfigs.release
+            shrinkResources true
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            // R8 configuration to handle Kotlin metadata version issues
+            proguardFiles 'consumer-rules.pro'
+        }
+    }
+    
+    // Configure tasks to handle Kotlin metadata version issues  
+    afterEvaluate {
+        tasks.withType(JavaCompile) {
+            options.compilerArgs << "-Xlint:-options"
+        }
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    implementation 'androidx.window:window:1.0.0'
+    implementation 'androidx.window:window-java:1.0.0'
+    implementation 'com.android.support:multidex:1.0.3'
+}
+
+flutter {
+    source = "../.."
+}

@@ -1,0 +1,177 @@
+name: wayagram
+description: The codebase for the entire WayaGram application
+homepage: https://wayagram.ng
+publish_to: "none" # NEVER PUBLISH TO pub.dev!
+version: 1.92.0+223
+
+environment:
+  sdk: ^3.8.0
+
+# Dependencies specify other packages that your package needs in order to work.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  open_file: ^3.5.10
+  flutter_otp_text_field: ^1.5.1+1
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+  get_storage: ^2.1.1
+  visibility_detector: ^0.4.0+2
+  flutter_secure_storage: ^9.2.2
+  path_provider: ^2.1.5
+  dio: ^5.9.0
+  pretty_dio_logger: ^1.4.0
+
+  http: ^1.5.0
+  svg_flutter: ^0.0.1
+  flutter_screenutil: ^5.9.3
+  screenshot: ^3.0.0
+  share_plus: ^11.1.0
+  gap: ^3.0.1
+  flutter_verification_code: ^1.1.7
+  flutter_svg: ^2.2.0
+  clipboard: ^2.0.2
+  dotted_border: ^3.1.0
+  webview_flutter: ^4.13.0
+  intl: ^0.20.1
+  cached_network_image: ^3.4.1
+  image_picker: ^1.2.0
+  json_annotation: ^4.9.0
+  logger: ^2.6.1
+  firebase_messaging: ^16.0.0
+  firebase_core: ^4.0.0
+  google_fonts: ^6.3.0
+  flutter_local_notifications: ^19.4.0
+  blurry_modal_progress_hud: ^1.1.1
+  mime: ^2.0.0
+  image_cropper: ^9.1.0
+  http_parser: ^4.1.2
+  uuid: ^4.5.1
+  smooth_page_indicator: ^1.2.0+3
+  file_picker: ^10.3.2
+  video_player: ^2.9.2
+  get_thumbnail_video: ^0.7.3
+  # flutter_webrtc: ^0.12.9
+  permission_handler: ^12.0.1
+  audio_waveforms: ^1.2.0
+  package_info_plus: ^8.3.1
+  socket_io_client: ^3.1.2
+  #rtmp_broadcaster:
+  # git: https://github.com/OlJohnny/flutter_rtmp_broadcaster.git
+  readmore: ^3.0.0
+  timeago: ^3.2.2
+  url_launcher: ^6.3.2
+  # sqfentity: ^2.5.0
+  # sqfentity_gen: ^2.5.0
+  currency_text_input_formatter: ^2.3.0
+  hooks_riverpod: ^2.6.1
+  flutter_hooks: ^0.21.3+1
+  syncfusion_flutter_sliders: ^30.2.6
+  video_trimmer: ^5.0.0
+  stack_trace: ^1.12.0
+  google_sign_in: ^6.3.0
+  csv: ^6.0.0
+  path: 1.9.1
+  image: ^4.5.4
+
+  #for deep link
+  app_links: ^6.4.1
+  firebase_analytics: ^12.0.0
+  firebase_crashlytics: ^5.0.0
+  #for pinch to zoom
+  photo_view: ^0.15.0
+  #for saving file to gallery
+  gallery_saver_plus: ^3.2.8
+  #for native splash screen
+  flutter_native_splash: ^2.4.6
+  #for pdf generation
+  pdf: ^3.11.3
+  sign_in_with_apple: ^7.0.1
+  printing: ^5.14.2
+  file_saver: ^0.3.1
+  syncfusion_flutter_xlsio: ^30.2.7
+  multiple_search_selection: ^2.7.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  json_serializable: ^6.9.5
+  build_runner: ^2.5.4
+  build_verify: ^3.1.0
+  flutter_gen_runner: ^5.11.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
+  riverpod_generator: ^2.6.5
+  another_flushbar: ^1.12.32
+
+
+
+dependency_overrides:
+  #cause of our flutter version to add Flutter_native, we have to override this
+
+  # This is fine.
+
+flutter_launcher_icons:
+  image_path: "assets/images/waya-gen-logo.png"
+  android: "wayagram_ic"
+  min_sdk_android: 21
+  ios: true
+  remove_alpha_ios: true
+
+flutter_gen:
+  output: lib/assetsgen/
+  line_length: 80
+
+  integrations:
+    flutter_svg: true
+    lottie: true
+
+  fonts:
+    enabled: false
+
+  assets:
+    enabled: true
+    outputs:
+      class_name: WayaAssets
+
+# The following section is specific to Flutter packages.
+flutter:
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/
+    - assets/images/onboarding/
+    - assets/images/auth/
+    - assets/icons/gen_set/
+    - assets/icons/wallet/
+    - assets/images/explore/
+    - assets/images/shop/
+    - assets/images/bid/
+    - assets/images/polls/
+    - assets/images/pages/
+    - assets/images/wallet/
+    - assets/icons/
+    - assets/fonts/
+    - shorebird.yaml
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+  fonts:
+    - family: SFProDisplay
+      fonts:
+        - asset: assets/fonts/SF-Pro-Display-Bold.otf
+          weight: 700
+        - asset: assets/fonts/SF-Pro-Display-Semibold.otf
+          weight: 600
+        - asset: assets/fonts/SF-Pro-Display-Medium.otf
+          weight: 500
+        - asset: assets/fonts/SF-Pro-Display-Regular.otf
+          weight: 400

@@ -1,0 +1,40 @@
+name: tests
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    branches:
+      - production
+      - pre-prod
+      - restructed_wayagram
+      - collab
+
+jobs:
+  ci_checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📚 Git Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.27.2
+          channel: stable
+          cache: true
+          cache-key: "flutter-:os:-:channel:-:version:"
+          pub-cache-key: "flutter-pub:os:-:channel:-:version:"
+
+
+      - name: 📦 Install Dependencies
+        run: flutter pub get
+
+      - name: ⚙️ Build generated files
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: 🔍 Analyze
+        run: dart analyze --no-fatal-warnings .
